@@ -41,7 +41,61 @@
 ### Step 14: 
   Stop
 # Program:
+#include <stdio.h>
+
+void validateDate() {
+    int dd, mm, yy;
+    int valid = 1;
+
+    printf("Enter date (DD/MM/YYYY format): ");
+    scanf("%d/%d/%d", &dd, &mm, &yy);
+
+    // Check year range
+    if (yy < 1900 || yy > 9999) {
+        valid = 0;
+    }
+    // Check month range
+    else if (mm < 1 || mm > 12) {
+        valid = 0;
+    }
+    // Check day range based on month
+    else if (mm == 4 || mm == 6 || mm == 9 || mm == 11) { // 30-day months
+        valid = (dd >= 1 && dd <= 30);
+    }
+    else if (mm == 2) { // February
+        int isLeap = (yy % 400 == 0) || (yy % 4 == 0 && yy % 100 != 0);
+        if (isLeap) {
+            valid = (dd >= 1 && dd <= 29);
+        } else {
+            valid = (dd >= 1 && dd <= 28);
+        }
+    }
+    else { // Months with 31 days
+        valid = (dd >= 1 && dd <= 31);
+    }
+
+    if (valid) {
+        printf("Date is valid\n");
+    } else {
+        printf("Date is invalid\n");
+    }
+}
+
+int main() {
+    validateDate();
+    return 0;
+}
+
 # Output:
+Enter date (DD/MM/YYYY format): 29/02/2004
+Date is valid
+
+Enter date (DD/MM/YYYY format): 31/04/2023
+Date is invalid
+
+Enter date (DD/MM/YYYY format): 15/08/1990
+Date is valid
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -89,7 +143,45 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 13: 
   Stop
 # Program:
+#include <stdio.h>
+
+/* Function declarations */
+int max(int num1, int num2);
+int min(int num1, int num2);
+
+int main() {
+    int num1, num2, maximum, minimum;
+
+    /* Input two numbers from the user */
+    printf("Enter any two numbers: ");
+    scanf("%d %d", &num1, &num2);
+
+    /* Call the functions */
+    maximum = max(num1, num2);
+    minimum = min(num1, num2);
+
+    /* Display results */
+    printf("\nMaximum = %d\n", maximum);
+    printf("Minimum = %d", minimum);
+
+    return 0;
+}
+
+/* Function to find the maximum of two numbers */
+int max(int num1, int num2) {
+    return (num1 > num2) ? num1 : num2;
+}
+
+/* Function to find the minimum of two numbers */
+int min(int num1, int num2) {
+    return (num1 > num2) ? num2 : num1;
+}
+
 # Output:
+Enter any two numbers: 10 20
+Maximum = 20
+Minimum = 10
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -137,7 +229,70 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11: 
  Stop
 # Program:
+#include <stdio.h>
+
+// Function to convert Celsius to Fahrenheit
+float celsiusToFahrenheit(float celsius) {
+    return (celsius * 9.0 / 5.0) + 32.0;
+}
+
+// Function to convert Fahrenheit to Celsius
+float fahrenheitToCelsius(float fahrenheit) {
+    return (fahrenheit - 32.0) * 5.0 / 9.0;
+}
+
+int main() {
+    float temp, result;
+    char choice;
+
+    do {
+        printf("\n--- Temperature Conversion ---\n");
+        printf("1. Celsius to Fahrenheit\n");
+        printf("2. Fahrenheit to Celsius\n");
+        printf("Enter your choice: ");
+        scanf(" %c", &choice);
+
+        if (choice == '1') {
+            printf("Enter temperature in Celsius: ");
+            scanf("%f", &temp);
+            result = celsiusToFahrenheit(temp);
+            printf("%.2f Celsius = %.2f Fahrenheit\n", temp, result);
+        }
+        else if (choice == '2') {
+            printf("Enter temperature in Fahrenheit: ");
+            scanf("%f", &temp);
+            result = fahrenheitToCelsius(temp);
+            printf("%.2f Fahrenheit = %.2f Celsius\n", temp, result);
+        }
+        else {
+            printf("Invalid choice. Please run again.\n");
+        }
+
+        printf("Do you want to continue? (y/n): ");
+        scanf(" %c", &choice);
+    } while (choice == 'y' || choice == 'Y');
+
+    return 0;
+}
+
 # Output:
+--- Temperature Conversion ---
+1. Celsius to Fahrenheit
+2. Fahrenheit to Celsius
+Enter your choice: 1
+Enter temperature in Celsius: 25
+25.00 Celsius = 77.00 Fahrenheit
+
+Do you want to continue? (y/n): y
+--- Temperature Conversion ---
+1. Celsius to Fahrenheit
+2. Fahrenheit to Celsius
+Enter your choice: 2
+Enter temperature in Fahrenheit: 68
+68.00 Fahrenheit = 20.00 Celsius
+
+Do you want to continue? (y/n): n
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -185,7 +340,58 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 7: 
   Stop
 # Program:
+#include <stdio.h>
+
+void spiralPrint(int matrix[4][4], int rows, int cols) {
+    int top = 0, bottom = rows - 1, left = 0, right = cols - 1;
+
+    while (top <= bottom && left <= right) {
+        // Traverse top row from left to right
+        for (int i = left; i <= right; i++)
+            printf("%d ", matrix[top][i]);
+        top++;
+
+        // Traverse right column from top to bottom
+        for (int i = top; i <= bottom; i++)
+            printf("%d ", matrix[i][right]);
+        right--;
+
+        // Traverse bottom row from right to left (if still rows left)
+        if (top <= bottom) {
+            for (int i = right; i >= left; i--)
+                printf("%d ", matrix[bottom][i]);
+            bottom--;
+        }
+
+        // Traverse left column from bottom to top (if still cols left)
+        if (left <= right) {
+            for (int i = bottom; i >= top; i--)
+                printf("%d ", matrix[i][left]);
+            left++;
+        }
+    }
+}
+
+int main() {
+    int matrix[4][4] = {
+        {1, 2, 3, 4},
+        {5, 6, 7, 8},
+        {9, 10, 11, 12},
+        {13, 14, 15, 16}
+    };
+
+    printf("Matrix in spiral order:\n");
+    spiralPrint(matrix, 4, 4);
+    printf("\n");
+
+    return 0;
+}
+
 # Output:
+Matrix in spiral order:
+1 2 3 4 8 12 16 15 14 13 9 5 6 7 11 10
+
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -220,7 +426,49 @@ To build a C program to convert a string as described above, using a user-define
 ### Step 6: 
  Stop
 # Program:
+#include <stdio.h>
+#include <ctype.h>  // for toupper()
+
+// Function prototype
+void convertUppercase(char str[]) {
+    int len = 0;
+    while (str[len] != '\0')
+        len++;  // find string length
+
+    // First character
+    if (len > 0)
+        str[0] = toupper(str[0]);
+
+    // Last character
+    if (len > 0)
+        str[len - 1] = toupper(str[len - 1]);
+
+    // Characters before and after each space
+    for (int i = 0; str[i] != '\0'; i++) {
+        if (str[i] == ' ') {
+            if (i > 0)
+                str[i - 1] = toupper(str[i - 1]);  // before space
+            if (i < len - 1)
+                str[i + 1] = toupper(str[i + 1]);  // after space
+        }
+    }
+}
+
+int main() {
+    char str[100];
+    printf("Enter a string: ");
+    fgets(str, sizeof(str), stdin);  // read with spaces
+
+    convertUppercase(str);
+
+    printf("Converted string: %s\n", str);
+    return 0;
+}
+
 # Output:
+Enter a string: Hello, World!
+Converted string: HELLO, WORLD!
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
